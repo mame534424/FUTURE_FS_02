@@ -164,6 +164,62 @@ function Home() {
       </section>
 
       {/* ----------------- SEARCH & FILTER BAR ----------------- */}
+      
+
+      {/* ----------------- FEATURED PRODUCTS ----------------- */}
+      <section className="container mx-auto px-4 mt-4 sm:px-6 lg:px-8 mb-16">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              Featured Products
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400">
+              Curated selection of our best-selling items
+            </p>
+          </div>
+          <Link 
+            to="/products"
+            className="text-[#628141] dark:text-green-400 font-semibold hover:underline flex items-center"
+          >
+            View all
+            <ChevronRight className="h-5 w-5 ml-1" />
+          </Link>
+        </div>
+        
+        {!loading && featuredProducts.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {featuredProducts.map((product) => (
+              <div key={product.id} className="group relative">
+                <div className="absolute top-4 left-4 z-10">
+                  <span className="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">
+                    FEATURED
+                  </span>
+                </div>
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Special Offer Banner */}
+        <div className="bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-800 dark:to-pink-800 
+                       rounded-2xl p-8 text-white mb-12">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Tag className="h-6 w-6" />
+                <span className="font-semibold">LIMITED TIME OFFER</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Get 25% Off on New Arrivals</h3>
+              <p className="text-purple-100">Use code: KEDAME25 at checkout</p>
+            </div>
+            <button className="mt-4 md:mt-0 px-8 py-3 bg-white text-purple-600 font-bold rounded-full 
+                             hover:bg-gray-100 transition-colors duration-300">
+              Shop Now
+            </button>
+          </div>
+        </div>
+      </section>
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-16 mb-8">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
           <div className="flex flex-col lg:flex-row gap-6">
@@ -230,61 +286,6 @@ function Home() {
               </button>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ----------------- FEATURED PRODUCTS ----------------- */}
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Featured Products
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              Curated selection of our best-selling items
-            </p>
-          </div>
-          <Link 
-            to="/products"
-            className="text-[#628141] dark:text-green-400 font-semibold hover:underline flex items-center"
-          >
-            View all
-            <ChevronRight className="h-5 w-5 ml-1" />
-          </Link>
-        </div>
-        
-        {!loading && featuredProducts.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {featuredProducts.map((product) => (
-              <div key={product.id} className="group relative">
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">
-                    FEATURED
-                  </span>
-                </div>
-                <ProductCard product={product} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Special Offer Banner */}
-        <div className="bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-800 dark:to-pink-800 
-                       rounded-2xl p-8 text-white mb-12">
-          <div className="flex flex-col md:flex-row items-center justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <Tag className="h-6 w-6" />
-                <span className="font-semibold">LIMITED TIME OFFER</span>
-              </div>
-              <h3 className="text-2xl font-bold mb-2">Get 25% Off on New Arrivals</h3>
-              <p className="text-purple-100">Use code: KEDAME25 at checkout</p>
-            </div>
-            <button className="mt-4 md:mt-0 px-8 py-3 bg-white text-purple-600 font-bold rounded-full 
-                             hover:bg-gray-100 transition-colors duration-300">
-              Shop Now
-            </button>
-          </div>
         </div>
       </section>
 
