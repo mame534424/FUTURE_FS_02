@@ -4,6 +4,10 @@ This repository contains a professional, demo-ready e-commerce application with 
 
 Loom walkthrough: https://www.loom.com/share/22d163bb666c4243b91f36be193b9073c
 
+[![Watch the Loom walkthrough](image.png)](https://www.loom.com/share/22d163bb666c4243b91f36be193b9073c)
+
+Click the preview above to open the demo video.
+
 ## Table of contents
 
 - **Overview**
@@ -38,15 +42,15 @@ This demo is designed for presentations, interviews, and prototypes. The codebas
 
 - `backend/` — Express server entry (`server.js`), route definitions, controllers, and models.
 - `frontend/` — Vite + React app. Key folders:
-	- `src/pages/` — top-level pages (Home, Products, ProductDetail, Cart, Checkout, Confirmation)
-	- `src/components/` — shared components (Header, ProductCard, DarkModeToggle)
-	- `src/context/CartContext.jsx` — cart state provider
+  - `src/pages/` — top-level pages (Home, Products, ProductDetail, Cart, Checkout, Confirmation)
+  - `src/components/` — shared components (Header, ProductCard, DarkModeToggle)
+  - `src/context/CartContext.jsx` — cart state provider
 
 ## Quick start (local development)
 
 Prerequisites: Node.js (v16+), npm or yarn
 
-1) Backend
+1. Backend
 
 ```bash
 cd backend
@@ -54,7 +58,7 @@ npm install
 npm run start
 ```
 
-2) Frontend
+2. Frontend
 
 ```bash
 cd frontend
@@ -69,12 +73,12 @@ By default, Vite serves the frontend on `http://localhost:5173`. Confirm the bac
 Typical environment variables:
 
 - Backend
-	- `PORT` — server port (default 3000)
-	- `DATABASE_URL` / `MONGO_URI` — database connection string if using persistent storage
-	- `NODE_ENV` — `development` / `production`
+  - `PORT` — server port (default 3000)
+  - `DATABASE_URL` / `MONGO_URI` — database connection string if using persistent storage
+  - `NODE_ENV` — `development` / `production`
 
 - Frontend
-	- `VITE_API_URL` — base URL for the backend API used by `api.js`
+  - `VITE_API_URL` — base URL for the backend API used by `api.js`
 
 Do not commit secrets to source control. Use `.env` files locally and CI secrets for deployments.
 
